@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rider Insurance Form</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-panel">
+        <div class="hero-copy">
+          <span class="eyebrow">Rider Insurance Form</span>
+          <h1>Enter Rider Details</h1>
+          <p>
+            This is a static rider submission page with full form validation,
+            animated interaction, and a live summary preview. No Google Sheet
+            sync is included.
+          </p>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="form-card animate-card">
+          <div class="card-head">
+            <h2>Rider Submission</h2>
+            <p>Complete all required fields below.</p>
+          </div>
+
+          <form id="riderForm" class="rider-form" autocomplete="off">
+            <fieldset>
+              <legend>Rider & Company</legend>
+              <label>
+                Brand Name
+                <input type="text" name="brandName" required />
+              </label>
+              <label>
+                Store Name
+                <input type="text" name="storeName" required />
+              </label>
+              <label>
+                Employee No
+                <input type="text" name="employeeNo" required />
+              </label>
+              <label>
+                Name of the Employee
+                <input type="text" name="employeeName" required />
+              </label>
+              <label>
+                Employee's Email Address
+                <input type="email" name="employeeEmail" required />
+              </label>
+              <label>
+                Employee's Mobile Number
+                <input
+                  type="tel"
+                  name="employeeMobile"
+                  inputmode="tel"
+                  required
+                />
+              </label>
+              <label>
+                Employee's Gender
+                <select name="employeeGender" required>
+                  <option value="">Select gender</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>
+                Employee's Date of Birth
+                <input type="date" name="employeeDob" required />
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Identity & Address</legend>
+              <label>
+                Employee's PAN Number
+                <input type="text" name="panNumber" required />
+              </label>
+              <label>
+                Employee's Address
+                <textarea name="address" rows="3" required></textarea>
+              </label>
+              <label>
+                Employee's City
+                <input type="text" name="city" required />
+              </label>
+              <label>
+                Employee's State
+                <input type="text" name="state" required />
+              </label>
+              <label>
+                Employee's Pin Code
+                <input
+                  type="text"
+                  name="pinCode"
+                  pattern="[0-9]{6}"
+                  maxlength="6"
+                  inputmode="numeric"
+                  required
+                />
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Nominee Details</legend>
+              <label>
+                Nominee Name
+                <input type="text" name="nomineeName" required />
+              </label>
+              <label>
+                Nominee's Gender
+                <select name="nomineeGender" required>
+                  <option value="">Select gender</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </label>
+              <label>
+                Nominee Date of Birth
+                <input type="date" name="nomineeDob" required />
+              </label>
+              <label>
+                Nominee Relationship with the Employee
+                <input type="text" name="nomineeRelationship" required />
+              </label>
+            </fieldset>
+
+            <div class="actions-row">
+              <button type="submit" class="submit-btn">
+                Preview Submission
+              </button>
+              <button type="button" id="clearButton" class="secondary-btn">
+                Clear Fields
+              </button>
+            </div>
+          </form>
+
+          <div id="toast" class="toast" aria-live="polite"></div>
+        </section>
+
+        <section class="summary-card animate-card" aria-live="polite">
+          <div class="card-head">
+            <h2>Submission Preview</h2>
+            <p>Review the rider details before finishing your flow.</p>
+          </div>
+          <div id="submissionSummary" class="summary-body">
+            <p class="empty-state">
+              Submit the form to see the submission summary here.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
